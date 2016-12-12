@@ -1,1 +1,39 @@
-# Documentation
+This page contains the documentation for all relevant portions of the code for this project. This includes the `rle` package which contains the Pipistrello LX45 abstraction (in a file called `pipistrello.py`)
+
+## Board
+
+The `Board` class is the main abstraction of the Pipistrello board (although it can be easily adapted to other FPGA boards such as the KC705).
+
+#### `__init__(self, experiment)`
+
+The initialization of the board coordinates the setup of a few properties:
+
+1. Saves the experiment (which is the `Experiment` object that is using this board) into a variable called `self.experiment`
+2. Configures the devices and attributes of the experiment by attaching PMT, TTL, and LED devices (DDS devices not yet included). The names for each device can be modified within the `device_db.pyon` file within the samples directory.
+3. Saves all TTL, PMT, and LED devices into arrays for ease of use within the rest of the abstraction. The devices can therefore be referenced by arrays `self.ttls`, `self.pmt`, `self.leds`.
+4. Sets the latency of the board instruction time in `self.LATENCY`, which is later overridden by the latency finding subroutine.
+
+#### `reset(self)`
+
+Resets the core of the FPGA device. This should be called whenever an experiment is restarted, or when `RTIOUnderflow` errors may occur.
+
+#### `find_latency(self, max_value, tries, timeout, ttl)`
+
+Finds the minimal execution time between instructions allowed on this FPGA device. This is found by attempting to place events into the ARTIQ timeline with an amount of time between them determined by a binary search algorithm.
+
+* `max_value` - A value to start the binary search at as the max window size (so the initial range will be [0, `max_value`]
+* `tries` - The number of trials to run for each chosen latency. The timeline will attempt to pulse `ttl` for `tries` pulses. If any of these tries fails, or results in an `RTIOCollision` error, then this latency is determined to be too small for the device
+* `timeout` - The total number of iterations to run the binary search algorithm for (i.e. how many different values of latency to run the trials on)
+* `ttl` - The index to reference in `self.ttls` for a free TTL output on the board, with which this procedure will use to place events into the timeline
+
+#### `led_test(self)`
+
+Flashes the LED lights on the board as a simple test to ensure that there is a connection to the board.
+
+#### `pulse(self, ttl, period, length)`
+
+Pulses a given TTL channel with an indicated period for a specific length.
+
+* `ttl` - The index of the TTL in `self.ttls` to create this pulse on
+* `period` - The period (in seconds) to pulse on the `ttl`
+* `length` - The number of iterations of length `period` to pulse on
