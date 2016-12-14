@@ -46,3 +46,11 @@ Fires a method `handler` when the count of rising edges on a given PMT input `pm
 * `handler` - A method which gets fired once `threshold` is reached
 * `start` - A start time in machine units which indicates when to start listening on the `pmt` channel
 * `threshold` - A number of rising edges to count before firing `handler`
+
+## Experiments
+
+Within the `samples/repository/` directory, you will find a few experiments which you may find helpful as references for creating your own experiments. I have listed a few below:
+
+1. `LedPulseTest` - This experiment with `pulse-test.py` simply flashes the LEDs on the Pipistrello board, testing the functionality of the board's `led_test()` method.
+2. `TTLTest` - This experiment within `ttl-test.py` tests the default functionality of ARTIQ pulsing, creating a square wave with a period of 4 microseconds on a TTL channel given as an input parameter.
+3. `PipistrelloTest` - This experiment within `pipistrelle-test.py` tests some of the core functionality of the Pipistrello board abstraction, including the `led_test()` and `rising_edge()` methods. Use this experiment to learn how to chain together multiple pulses using the abstraction.
