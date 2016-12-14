@@ -37,3 +37,12 @@ Pulses a given TTL channel with an indicated period for a specific length.
 * `ttl` - The index of the TTL in `self.ttls` to create this pulse on
 * `period` - The period (in seconds) to pulse on the `ttl`
 * `length` - The number of iterations of length `period` to pulse on
+
+#### `register_rising(self, pmt, handler, start, threshold=0)`
+
+Fires a method `handler` when the count of rising edges on a given PMT input `pmt` reaches a certain `threshold` (which defaults to 0). Returns this board for chaining capabilities. This also takes in a `start` time (in machine units) to determine when to begin a pulse sequence. Currently, this method runs forever, but will be modified soon to take in an end time as well.
+
+* `pmt` - The index of the input PMT channel in `self.pmt` to listen on
+* `handler` - A method which gets fired once `threshold` is reached
+* `start` - A start time in machine units which indicates when to start listening on the `pmt` channel
+* `threshold` - A number of rising edges to count before firing `handler`
