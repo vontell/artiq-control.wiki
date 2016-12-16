@@ -38,14 +38,23 @@ Pulses a given TTL channel with an indicated period for a specific length.
 * `period` - The period (in seconds) to pulse on the `ttl`
 * `length` - The number of iterations of length `period` to pulse on
 
-#### `register_rising(self, pmt, handler, start, threshold=0)`
+#### `register_rising(self, detector, handler, start, threshold=0)`
 
-Fires a method `handler` when the count of rising edges on a given PMT input `pmt` reaches a certain `threshold` (which defaults to 0). Returns this board for chaining capabilities. This also takes in a `start` time (in machine units) to determine when to begin a pulse sequence. Currently, this method runs forever, but will be modified soon to take in an end time as well.
+Fires a method `handler` when the count of rising edges on a given input `detector` reaches a certain `threshold` (which defaults to 0). Returns this board for chaining capabilities. This also takes in a `start` time (in machine units) to determine when to begin a pulse sequence. Currently, this method runs forever, but will be modified soon to take in an end time as well.
 
-* `pmt` - The index of the input PMT channel in `self.pmt` to listen on
+* `detector` - The index of the input channel in `self.pmt` to listen on
 * `handler` - A method which gets fired once `threshold` is reached
-* `start` - A start time in machine units which indicates when to start listening on the `pmt` channel
+* `start` - A start time in machine units which indicates when to start listening on the `detector` channel
 * `threshold` - A number of rising edges to count before firing `handler`
+
+#### `get_echo(self, detector, handler, start, end)`
+
+Fires a method `handler` which takes in a list of timestamps corresponding to rising and falling edges in the timeline from `start` time to `end` time. Returns this board for chaining capabilities. The list of timestamps assumes that the first value corresponds to a rising edge.
+
+* `detector` - The index of the input channel in `self.pmt` to listen on
+* `handler` - A method which gets fired once the `end` time is reached. Must accepts a list of timestamps.
+* `start` - A start time in machine units which indicates when to start listening on the `detector` channel
+* `start` - An end time in machine units which indicates when to stop listening on the `detector` channel
 
 ## Experiments
 
